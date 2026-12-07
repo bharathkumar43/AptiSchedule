@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AptiSchedule – self-tests</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>.r{padding:.4rem .6rem;border-bottom:1px solid var(--line);white-space:pre-wrap;font-size:.85rem}.r.ok b{color:var(--ok)}.r.bad b{color:var(--bad)}.r.w b{color:var(--mid)}</style>
+</head>
+<body>
+  <main>
+    <h1>AptiSchedule self-tests</h1>
+    <p class="muted">Checks the question bank, 1,000 runs of every generator (answers re-computed independently), mock presets and the schedule. These checks use a temporary copy of your data; your saved progress is not changed.</p>
+    <div id="sum" class="card"></div>
+    <div id="out" class="card"></div>
+  </main>
+  <script>
+    // Use a separate storage key so tests never touch real progress.
+    window.APTI_STORE_KEY = 'aptischedule.selftest';
+    try { localStorage.removeItem(window.APTI_STORE_KEY); } catch (e) {}
+  </script>
+  <script src="js/core.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/qbank.js"></script>
+  <script src="data/exams.js"></script>
+  <script src="data/syllabus.js"></script>
+  <script src="data/q_quant.js"></script>
+  <script src="data/q_reasoning.js"></script>
+  <script src="data/q_english.js"></script>
+  <script src="data/q_gk.js"></script>
+  <script src="data/q_banking.js"></script>
+  <script src="data/q_computer.js"></script>
+  <script src="js/generators.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="tests/checks.js"></script>
+  <script>
+    const out = document.getElementById('out');
+    const res = runChecks((ok, name, detail) => {
+      const d = document.createElement('div');
+      d.className = 'r ' + (ok === 'warn' ? 'w' : ok ? 'ok' : 'bad');
+      d.innerHTML = '<b>' + (ok === 'warn' ? '⚠ ' : ok ? '✔ ' : '✘ ') + App.esc(name) + '</b>' + (detail ? '\n' + App.esc(detail) : '');
+      out.appendChild(d);
+    });
+    const failed = res.filter(r => !r.ok).length;
+    document.getElementById('sum').innerHTML = failed ? `<b class="bad">${failed} check(s) failed</b>` : `<b class="ok">All ${res.length} checks passed</b>`;
+  </script>
+</body>
+</html>

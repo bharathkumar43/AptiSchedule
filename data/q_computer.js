@@ -1,0 +1,57 @@
+// Computer Knowledge question bank.
+QB.add('computer', [
+  // ---- Fundamentals ----
+  ['c_fundamentals', 'Who is known as the father of the computer?', ['Charles Babbage', 'Alan Turing', 'John von Neumann', 'Bill Gates'], 0, 'He designed the Analytical Engine.', 1],
+  ['c_fundamentals', 'Which is the brain of the computer?', ['CPU', 'RAM', 'Hard disk', 'Monitor'], 0, '', 1],
+  ['c_fundamentals', 'RAM is a:', ['Volatile memory', 'Non-volatile memory', 'Secondary storage', 'Input device'], 0, 'Data in RAM is lost when power is switched off.', 1],
+  ['c_fundamentals', 'ROM stands for:', ['Read Only Memory', 'Random Only Memory', 'Read Order Memory', 'Run Only Memory'], 0, '', 1],
+  ['c_fundamentals', '1 kilobyte (KB) equals:', ['1024 bytes', '1000 bits', '1024 bits', '100 bytes'], 0, '', 1],
+  ['c_fundamentals', 'Which of these is an input device?', ['Scanner', 'Printer', 'Monitor', 'Speaker'], 0, '', 1],
+  ['c_fundamentals', 'Which memory is the fastest?', ['Cache memory', 'RAM', 'Hard disk', 'Pen drive'], 0, 'Registers > cache > RAM > secondary storage.', 2],
+  ['c_fundamentals', 'The binary equivalent of decimal 10 is:', ['1010', '1100', '1001', '0110'], 0, '8 + 2 = 10.', 1],
+  ['c_fundamentals', 'Which generation of computers used integrated circuits (ICs)?', ['Third', 'First', 'Second', 'Fourth'], 0, 'First – vacuum tubes; second – transistors; fourth – microprocessors.', 1],
+  ['c_fundamentals', 'ALU stands for:', ['Arithmetic Logic Unit', 'Array Logic Unit', 'Application Logic Unit', 'Automatic Load Unit'], 0, '', 1],
+  ['c_fundamentals', 'The hexadecimal number system has base:', ['16', '8', '2', '10'], 0, '', 1],
+  ['c_fundamentals', 'A nibble consists of:', ['4 bits', '8 bits', '2 bits', '16 bits'], 0, '', 2],
+  // ---- Software & OS ----
+  ['c_software', 'Which of these is system software?', ['Operating system', 'MS Word', 'Photoshop', 'Tally'], 0, '', 1],
+  ['c_software', 'Which of these is NOT an operating system?', ['Oracle', 'Linux', 'Windows', 'macOS'], 0, 'Oracle is a database management system.', 1],
+  ['c_software', 'A program that translates a whole high-level program into machine code at once is a:', ['Compiler', 'Interpreter', 'Assembler', 'Loader'], 0, 'An interpreter translates line by line; an assembler converts assembly language.', 1],
+  ['c_software', 'Booting means:', ['Starting the computer and loading the operating system', 'Shutting down the computer', 'Installing software', 'Deleting files'], 0, '', 1],
+  ['c_software', 'Software whose source code is freely available to modify is called:', ['Open-source software', 'Shareware', 'Freeware', 'Proprietary software'], 0, '', 1],
+  ['c_software', 'GUI stands for:', ['Graphical User Interface', 'General User Interface', 'Graphic Unit Interaction', 'Global User Integration'], 0, '', 1],
+  // ---- MS Office & shortcuts ----
+  ['c_office', 'The keyboard shortcut to undo the last action is:', ['Ctrl + Z', 'Ctrl + Y', 'Ctrl + X', 'Ctrl + U'], 0, 'Ctrl + Y redoes; Ctrl + U underlines.', 1],
+  ['c_office', 'In MS Word, Ctrl + B is used to:', ['Make text bold', 'Open a new document', 'Insert a page break', 'Go back'], 0, '', 1],
+  ['c_office', 'In MS Excel, the intersection of a row and a column is called a:', ['Cell', 'Range', 'Field', 'Record'], 0, '', 1],
+  ['c_office', 'Which Excel function adds a range of cells?', ['SUM', 'ADD', 'TOTAL', 'PLUS'], 0, '', 1],
+  ['c_office', 'Every formula in Excel begins with:', ['=', '+', '#', '@'], 0, '', 1],
+  ['c_office', 'In PowerPoint, the shortcut to start a slideshow from the beginning is:', ['F5', 'F7', 'F1', 'F12'], 0, 'Shift + F5 starts from the current slide.', 1],
+  ['c_office', 'In MS Word, the shortcut to centre-align text is:', ['Ctrl + E', 'Ctrl + C', 'Ctrl + L', 'Ctrl + R'], 0, 'Ctrl + L left, Ctrl + R right, Ctrl + J justify.', 1],
+  ['c_office', 'Which key is used to check spelling and grammar in MS Word?', ['F7', 'F5', 'F2', 'F12'], 0, 'F12 is "Save As".', 1],
+  ['c_office', 'The default file extension of an Excel workbook (2007 onwards) is:', ['.xlsx', '.docx', '.pptx', '.xls'], 0, '', 1],
+  ['c_office', 'Ctrl + P is used to:', ['Print', 'Paste', 'Open a picture', 'Paragraph setting'], 0, '', 1],
+  // ---- Internet & networking ----
+  ['c_internet', 'HTTP stands for:', ['HyperText Transfer Protocol', 'HighText Transfer Protocol', 'HyperText Transmission Process', 'Hyperlink Text Transfer Protocol'], 0, '', 1],
+  ['c_internet', 'Which network covers a small area like an office or a building?', ['LAN', 'WAN', 'MAN', 'PAN'], 0, 'PAN is personal (e.g. Bluetooth); WAN covers large areas.', 1],
+  ['c_internet', 'Which device connects two different networks and routes data between them?', ['Router', 'Hub', 'Repeater', 'Keyboard'], 0, '', 1],
+  ['c_internet', 'An IPv4 address is made of how many bits?', ['32', '64', '128', '16'], 0, 'IPv6 uses 128 bits.', 2],
+  ['c_internet', 'In an e-mail, BCC stands for:', ['Blind Carbon Copy', 'Basic Carbon Copy', 'Blind Common Copy', 'Bulk Carbon Copy'], 0, 'BCC recipients are hidden from others.', 1],
+  ['c_internet', 'Which protocol is used to send e-mail?', ['SMTP', 'FTP', 'HTTP', 'POP3'], 0, 'POP3 and IMAP are used to receive e-mail.', 2],
+  ['c_internet', 'URL stands for:', ['Uniform Resource Locator', 'Universal Resource Link', 'Uniform Routing Locator', 'Unique Resource Locator'], 0, '', 1],
+  ['c_internet', 'DNS is used to:', ['Translate domain names into IP addresses', 'Encrypt data', 'Send e-mails', 'Store web pages'], 0, '', 2],
+  ['c_internet', 'Which is a web browser?', ['Google Chrome', 'Google Drive', 'MS Excel', 'Windows'], 0, '', 1],
+  ['c_internet', 'Which network topology connects all devices to a single central hub?', ['Star', 'Ring', 'Bus', 'Mesh'], 0, '', 1],
+  // ---- Security ----
+  ['c_security', 'Phishing is:', ['Tricking people into revealing personal information through fake messages or websites', 'A type of computer hardware', 'A backup method', 'A programming language'], 0, '', 1],
+  ['c_security', 'A firewall is used to:', ['Block unauthorised access to a network', 'Cool the CPU', 'Speed up the internet', 'Store passwords'], 0, '', 1],
+  ['c_security', 'Malware that demands payment to unlock your data is called:', ['Ransomware', 'Spyware', 'Adware', 'Worm'], 0, '', 1],
+  ['c_security', 'A program that copies itself and spreads across a network without user action is a:', ['Worm', 'Trojan horse', 'Cookie', 'Firewall'], 0, 'A Trojan pretends to be useful software.', 2],
+  ['c_security', 'OTP stands for:', ['One Time Password', 'Online Transfer Protocol', 'Only Trusted Person', 'Open Text Password'], 0, 'Never share an OTP – banks never ask for it.', 1],
+  // ---- DBMS & misc ----
+  ['c_dbms', 'In a database, a primary key:', ['Uniquely identifies each record', 'Can have duplicate values', 'Is always a number', 'Links two printers'], 0, '', 1],
+  ['c_dbms', 'SQL stands for:', ['Structured Query Language', 'Simple Query Language', 'Sequential Query Logic', 'Standard Question Language'], 0, '', 1],
+  ['c_dbms', 'A key in one table that refers to the primary key of another table is a:', ['Foreign key', 'Super key', 'Candidate key', 'Composite key'], 0, '', 2],
+  ['c_dbms', 'A row in a database table is also called a:', ['Record (tuple)', 'Field', 'Attribute', 'Schema'], 0, 'A column is a field or attribute.', 1],
+  ['c_dbms', 'Which SQL command is used to remove all rows from a table but keep its structure?', ['TRUNCATE', 'DROP', 'DELETE DATABASE', 'REMOVE'], 0, 'DROP removes the table itself.', 2]
+]);
