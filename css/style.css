@@ -186,3 +186,21 @@ i.p { display: inline-block; width: 12px; height: 12px; padding: 0; margin-right
 .chip .x { border: 0; background: none; padding: 0 0 0 .3rem; color: inherit; cursor: pointer; font-size: .8rem; }
 .chip .x:hover { color: var(--bad); }
 .weak-manager input[list] { flex: 1; min-width: 220px; }
+
+/* Account / sign-in */
+.brand-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+#account { margin-left: auto; display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
+#account .who { font-weight: 600; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#account button.small { padding: .2rem .6rem; font-size: .8rem; }
+.sync { color: var(--muted); font-size: .8rem; }
+.sync.ok { color: var(--ok); } .sync.mid { color: var(--mid); } .sync.bad { color: var(--bad); }
+body.signed-out #nav { display: none; }
+body.signed-out header.top { padding-bottom: .5rem; }
+.login { max-width: 460px; margin: 2rem auto; }
+.login h1 { margin-top: 0; }
+.login label.block { display: block; margin: .5rem 0; }
+.login input { width: 100%; box-sizing: border-box; margin-top: .2rem; }
+.login .google { width: 100%; padding: .6rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.login .google .g { font-weight: 800; color: #4285f4; }
+.login .or { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .8rem; margin: 1rem 0 .4rem; }
+.login .or::before, .login .or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }

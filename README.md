@@ -2,7 +2,29 @@
 
 An offline study app for **IBPS RRB PO/Clerk, IBPS PO/Clerk, SBI PO/Clerk, SSC CGL and SSC CHSL**.
 
-**To open it:** double-click `index.html` (Chrome or Edge). You don't need to install anything or be online. Your progress is saved in that browser.
+**Online:** https://bharathkumar43.github.io/AptiSchedule/ . Sign in with Google or email, and your progress is saved to your account on any device.
+
+**Offline:** double-click `index.html` (Chrome or Edge). You don't need to install anything. Progress is saved in that browser only (no sign-in).
+
+## Deploying (GitHub Pages + Firebase)
+The site is static. GitHub Pages hosts it for free, and Firebase (free Spark plan) provides sign-in and stores each user's progress.
+
+1. **GitHub Pages:** in the repo, go to Settings → Pages → Build and deployment → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save. Every `git push` updates the site within about a minute.
+2. **Firebase project:** at https://console.firebase.google.com, Add project.
+   - Build → **Authentication** → Get started → Sign-in method → enable **Google** and **Email/Password**.
+   - Authentication → Settings → **Authorized domains** → add `bharathkumar43.github.io`.
+   - Build → **Firestore Database** → Create database (production mode, region e.g. `asia-south1`). Then open the **Rules** tab, paste the contents of `firestore.rules`, and Publish.
+   - Project settings → General → Your apps → **Web** (`</>`) → register → copy the `firebaseConfig` object into `js/firebase-config.js` → commit and push.
+
+How it works:
+- Each user's progress is one Firestore document, `users/{uid}`. The rules allow only that user to read or write it.
+- Progress is saved on the device right away and sent to the cloud a few seconds later. It works offline and syncs when the connection is back.
+- When you return to the tab, the app picks up anything newer that you saved on another device.
+- Progress saved in a browser before signing in can be copied into a new account on first sign-in.
+- Signing out removes that account's copy from the browser, which keeps it private on shared computers.
+- Without a config, or when opened as a local file, the app runs in this-browser-only mode.
+
+The free plan covers 20,000 saves per day, enough for roughly 100+ active users a day.
 
 ## Tabs
 | Tab | What it does |

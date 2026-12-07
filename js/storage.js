@@ -1,6 +1,9 @@
-// Everything the app remembers lives in one localStorage key.
+// Everything the app remembers lives in one localStorage key (one per signed-in account).
+// When cloud sync is on (js/auth.js), every save is also pushed to the user's account.
 window.Store = (function () {
-  const KEY = window.APTI_STORE_KEY || 'aptischedule.v1';
+  const GUEST_KEY = window.APTI_STORE_KEY || 'aptischedule.v1';
+  let KEY = GUEST_KEY;
+  const listeners = [];
   // Spaced-repetition intervals (days) for the mistake notebook, by box number.
   const INTERVALS = [1, 3, 7, 14];
 
@@ -34,22 +37,33 @@ window.Store = (function () {
     return s;
   }
 
-  function load() {
+  function read(key) {
     try {
-      const raw = localStorage.getItem(KEY);
-      return raw ? merge(JSON.parse(raw)) : defaults();
+      const raw = localStorage.getItem(key);
+      return raw ? merge(JSON.parse(raw)) : null;
     } catch (e) {
       console.warn('Could not read saved data, starting fresh', e);
-      return defaults();
+      return null;
     }
   }
+  function load() { return read(KEY) || defaults(); }
 
   let state = load();
 
-  function save() {
+  function writeLocal() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) { App.toast('Could not save progress: ' + e.message); }
   }
+
+  function save() {
+    state.updatedAt = Date.now();
+    writeLocal();
+    listeners.forEach(f => { try { f(state); } catch (e) { console.error(e); } });
+  }
+
+  // How much progress a saved state holds (to describe it to the user).
+  function size(s) { return s ? { qs: Object.keys(s.stats).reduce((a, k) => a + s.stats[k].a, 0), mocks: s.mocks.length, weak: Object.keys(s.topics).filter(k => s.topics[k].weak).length } : { qs: 0, mocks: 0, weak: 0 }; }
+  const isEmpty = s => { const z = size(s); return !s || (!z.qs && !z.mocks && !z.weak && !s.custom.length && !Object.keys(s.done).length && !s.notes); };
 
   function dueKey(days) { return App.todayKey(App.addDays(new Date(), days)); }
 
@@ -60,6 +74,29 @@ window.Store = (function () {
   return {
     get state() { return state; },
     save,
+    onSave(f) { listeners.push(f); },
+    size, isEmpty, merge,
+
+    // Switch to a signed-in account. `remote` is the state stored in the cloud (or null).
+    // Keeps whichever copy (this device or cloud) was saved most recently.
+    useAccount(uid, remote) {
+      KEY = 'aptischedule.u.' + uid;
+      const local = read(KEY);
+      remote = remote ? merge(remote) : null;
+      if (remote && local) state = (local.updatedAt || 0) > (remote.updatedAt || 0) ? local : remote;
+      else state = remote || local || defaults();
+      writeLocal();
+      return { newerHere: !!(local && (!remote || (local.updatedAt || 0) > (remote.updatedAt || 0))) };
+    },
+    // Replace state with a newer copy from the cloud (no re-upload).
+    replace(s) { state = merge(s); writeLocal(); },
+    // Progress saved in this browser before signing in (guest mode).
+    guestState() { return KEY === GUEST_KEY ? null : read(GUEST_KEY); },
+    clearGuest() { localStorage.removeItem(GUEST_KEY); },
+    signOutLocal(removeCopy) {
+      if (removeCopy && KEY !== GUEST_KEY) localStorage.removeItem(KEY);
+      KEY = GUEST_KEY; state = load();
+    },
 
     reset() { state = defaults(); save(); },
 

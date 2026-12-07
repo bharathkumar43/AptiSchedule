@@ -7,6 +7,7 @@
   let lastHash = location.hash;
 
   App.render = function () {
+    if (window.Auth && Auth.blocked()) return; // the sign-in screen is showing
     const parts = location.hash.replace(/^#/, '').split('/').filter(Boolean);
     const id = App.views[parts[0]] ? parts[0] : 'today';
     const main = document.getElementById('main');
@@ -35,7 +36,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('nav').innerHTML = NAV.map(([id, label]) => `<a href="#${id}" data-id="${id}">${label}</a>`).join('');
-    QB.addCustom(Store.state.custom);
-    App.render();
+    const boot = () => { QB.addCustom(Store.state.custom); App.render(); };
+    if (window.Auth) Auth.start(boot); else boot();
   });
 })();

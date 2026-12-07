@@ -69,6 +69,11 @@ window.QB = (function () {
     });
   }
 
+  // Remove every user-entered question (used when a different account signs in).
+  function clearCustom() {
+    for (let i = bank.length - 1; i >= 0; i--) if (bank[i].custom) { delete byId[bank[i].id]; bank.splice(i, 1); }
+  }
+
   function registerGen(topic, fn) { gen[topic] = fn; }
 
   function generate(topic) {
@@ -141,5 +146,5 @@ window.QB = (function () {
     return out;
   }
 
-  return { U, bank, byId, passages, gen, add, addPassage, addCustom, registerGen, generate, present, staticFor, hasGen, countFor, drawTopic, drawMixed, shuffleable };
+  return { U, bank, byId, passages, gen, add, addPassage, addCustom, clearCustom, registerGen, generate, present, staticFor, hasGen, countFor, drawTopic, drawMixed, shuffleable };
 })();
